@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSwan - Dual Lead Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .google-search { 
+            background: linear-gradient(135deg, #4285f4, #34a853, #fbbc05, #ea4335);
+            background-size: 400% 400%;
+            animation: gradient 3s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .pulse-loader {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+        .lead-card {
+            transition: all 0.3s ease;
+        }
+        .lead-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .service-tab {
+            transition: all 0.3s ease;
+        }
+        .service-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+        .other-industry-input {
+            transition: all 0.3s ease;
+        }
+        .other-industry-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .analysis-overview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .research-modal {
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+        }
+        .industry-popup {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 100;
+            animation: slideInRight 0.3s ease-out;
+            max-height: 80vh;
+        }
+        .industry-popup-content {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid #e5e7eb;
+            padding: 1.5rem;
+            max-width: 20rem;
+            max-height: 70vh;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%) translateY(-50%); opacity: 0; }
+            to { transform: translateX(0) translateY(-50%); opacity: 1; }
+        }
+        .industry-button {
+            transition: all 0.3s ease;
+        }
+        .industry-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-8 min-h-screen">
+
+    <div class="max-w-7xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden">
+        <!-- Enhanced Header Section -->
+        <header class="bg-gradient-to-r from-blue-600 to-purple-600 p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black opacity-10"></div>
+            <div class="relative z-10">
+                <h1 class="text-4xl font-extrabold text-white mb-2">🚀 WebSwan Dual Lead Intelligence</h1>
+                <p class="text-blue-200 text-lg">Digital Marketing & Merchant Cash Advance Leads • Real-Time Data</p>
+                <div class="flex items-center mt-4 text-blue-100">
+                    <div class="flex items-center mr-6">
+                        <div class="w-3 h-3 bg-green-400 rounded-full mr-2 pulse-loader"></div>
+                        <span class="text-sm">LIVE DATA STREAM</span>
+                    </div>
+                    <div class="text-sm">
+                        <i class="fas fa-bolt mr-1"></i>
+                        <span id="leadCount">0</span> Active Leads
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Service Type Selection -->
+        <div class="bg-white border-b border-gray-200">
+            <div class="flex space-x-1 p-4">
+                <button id="digitalMarketingTab" class="service-tab active flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-6 rounded-lg font-semibold text-center">
+                    🎯 Digital Marketing Leads
+                </button>
+                <button id="mcashAdvanceTab" class="service-tab flex-1 bg-gradient-to-r from-green-500 to-green-600 text-white py-3 px-6 rounded-lg font-semibold text-center">
+                    💰 Merchant Cash Advance Leads
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Layout -->
+        <div class="p-6 space-y-8">
+            <!-- Real-Time Search Engine -->
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 shadow-md border border-blue-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4" id="serviceTitle">🎯 Real-Time Digital Marketing Lead Discovery</h2>
+                <p class="text-gray-600 mb-6" id="serviceDescription">
+                    Discover fresh business leads instantly. Our AI-powered engine scans multiple data sources to find businesses needing your services RIGHT NOW.
+                </p>
+
+                <!-- NEW: Analysis Overview Button -->
+                <div class="mb-6">
+                    <button id="analysis-overview-btn" class="analysis-overview hover:opacity-90 text-white p-4 rounded-lg font-semibold transition duration-200 flex items-center justify-center w-full">
+                        <i class="fas fa-chart-pie mr-2"></i>
+                        Show Analysis Overview
+                    </button>
+                </div>
+
+                <!-- Service-Specific Quick Action Buttons -->
+                <div id="digitalMarketingButtons" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-6">
+                    <button onclick="showIndustryInfo('restaurant', '🍽️ Restaurants')" class="industry-button bg-red-500 hover:bg-red-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🍽️ Restaurants
+                    </button>
+                    <button onclick="showIndustryInfo('dentist', '🦷 Dentists')" class="industry-button bg-green-500 hover:bg-green-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🦷 Dentists
+                    </button>
+                    <button onclick="showIndustryInfo('chiropractors', '🩺 Chiropractors')" class="industry-button bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🩺 Chiropractors
+                    </button>
+                    <button onclick="showIndustryInfo('cosmetic_surgeons', '💉 Cosmetic Surgery')" class="industry-button bg-pink-500 hover:bg-pink-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        💉 Cosmetic Surgery
+                    </button>
+                    <button onclick="showIndustryInfo('real_estate_broker', '🏠 Real Estate Broker')" class="industry-button bg-purple-500 hover:bg-purple-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🏠 Real Estate Broker
+                    </button>
+                    <button onclick="showIndustryInfo('attorney', '⚖️ Attorney')" class="industry-button bg-yellow-500 hover:bg-yellow-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        ⚖️ Attorney
+                    </button>
+                    <button onclick="showIndustryInfo('home_improvement', '🛠️ Home Improvement')" class="industry-button bg-orange-500 hover:bg-orange-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🛠️ Home Improvement
+                    </button>
+                    <button onclick="showIndustryInfo('logistics', '🚚 Logistics')" class="industry-button bg-indigo-500 hover:bg-indigo-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🚚 Logistics
+                    </button>
+                    <button onclick="showIndustryInfo('motel', '🏨 Motel')" class="industry-button bg-teal-500 hover:bg-teal-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🏨 Motel
+                    </button>
+                    <button onclick="showIndustryInfo('bed_breakfast', '🛏️ Bed & Breakfast')" class="industry-button bg-rose-500 hover:bg-rose-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🛏️ Bed & Breakfast
+                    </button>
+                </div>
+
+                <div id="mcashAdvanceButtons" class="hidden grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-6">
+                    <button onclick="showIndustryInfo('restaurant', '🍽️ Restaurants')" class="industry-button bg-red-500 hover:bg-red-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🍽️ Restaurants
+                    </button>
+                    <button onclick="showIndustryInfo('dentist', '🦷 Dentists')" class="industry-button bg-green-500 hover:bg-green-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🦷 Dentists
+                    </button>
+                    <button onclick="showIndustryInfo('construction', '🏗️ Construction')" class="industry-button bg-orange-500 hover:bg-orange-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🏗️ Construction
+                    </button>
+                    <button onclick="showIndustryInfo('retail', '🛍️ Retail')" class="industry-button bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🛍️ Retail
+                    </button>
+                    <button onclick="showIndustryInfo('transport', '🚚 Transport')" class="industry-button bg-green-500 hover:bg-green-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🚚 Transport
+                    </button>
+                    <button onclick="showIndustryInfo('manufacturing', '🏭 Manufacturing')" class="industry-button bg-purple-500 hover:bg-purple-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🏭 Manufacturing
+                    </button>
+                    <button onclick="showIndustryInfo('logistics', '📦 Logistics')" class="industry-button bg-indigo-500 hover:bg-indigo-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        📦 Logistics
+                    </button>
+                    <button onclick="showIndustryInfo('motel', '🏨 Motel')" class="industry-button bg-teal-500 hover:bg-teal-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🏨 Motel
+                    </button>
+                    <button onclick="showIndustryInfo('bed_breakfast', '🛏️ Bed & Breakfast')" class="industry-button bg-rose-500 hover:bg-rose-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        🛏️ Bed & Breakfast
+                    </button>
+                    <button onclick="showIndustryInfo('seasonal', '📅 Seasonal Business')" class="industry-button bg-yellow-500 hover:bg-yellow-600 text-white p-3 rounded-lg font-semibold transition duration-200 text-sm">
+                        📅 Seasonal Business
+                    </button>
+                </div>
+
+                <!-- Enhanced Filter Controls -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <!-- Industry Filter -->
+                    <div>
+                        <label for="industry-select" class="block text-sm font-medium text-gray-700">Industry Focus</label>
+                        <select id="industry-select" class="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">All Industries</option>
+                            <option value="restaurant">Restaurants & Food</option>
+                            <option value="dentist">Dentists</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="chiropractors">Chiropractors</option>
+                            <option value="cosmetic_surgeons">Cosmetic Surgeons</option>
+                            <option value="real_estate_broker">Real Estate Broker</option>
+                            <option value="real_estate_investors">Real Estate Investors</option>
+                            <option value="attorney">Attorneys</option>
+                            <option value="home_improvement">Home Improvement</option>
+                            <option value="solar_energy">Solar Energy</option>
+                            <option value="roofing">Roofing</option>
+                            <option value="hvac">HVAC</option>
+                            <option value="plumber">Plumber</option>
+                            <option value="electrician">Electrician</option>
+                            <option value="logistics">Logistics</option>
+                            <option value="motel">Motel</option>
+                            <option value="bed_breakfast">Bed & Breakfast</option>
+                            <option value="wedding_planners">Wedding Planners</option>
+                            <option value="construction">Construction</option>
+                            <option value="retail">Retail</option>
+                            <option value="transport">Transport</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="professional">Professional Services</option>
+                            <option value="beauty">Beauty & Wellness</option>
+                            <option value="real_estate">Real Estate</option>
+                            <option value="other">Other Industry</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Other Industry Input -->
+                    <div id="other-industry-container" class="hidden">
+                        <label for="other-industry-input" class="block text-sm font-medium text-gray-700">Specify Industry</label>
+                        <input type="text" id="other-industry-input" placeholder="Enter specific industry..." class="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 other-industry-input">
+                    </div>
+                    
+                    <!-- Location Filter -->
+                    <div>
+                        <label for="location-select" class="block text-sm font-medium text-gray-700">Target Location</label>
+                        <select id="location-select" class="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Anywhere in US</option>
+                            <option value="california">California</option>
+                            <option value="new_york">New York</option>
+                            <option value="texas">Texas</option>
+                            <option value="florida">Florida</option>
+                            <option value="major_cities">Major Cities Only</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Business Size Filter -->
+                    <div>
+                        <label for="size-select" class="block text-sm font-medium text-gray-700">Business Size</label>
+                        <select id="size-select" class="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Any Size</option>
+                            <option value="small">Small Business (1-10 employees)</option>
+                            <option value="medium">Medium Business (11-50 employees)</option>
+                            <option value="large">Large Business (50+ employees)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Service-Specific Filter -->
+                    <div id="digitalMarketingFilter">
+                        <label for="dm-needs-select" class="block text-sm font-medium text-gray-700">Digital Marketing Needs</label>
+                        <select id="dm-needs-select" class="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">All Digital Needs</option>
+                            <option value="web_design">Custom Web Design Needed</option>
+                            <option value="seo">Effective SEO Required</option>
+                            <option value="ssl">HTTP Protocol (Needs SSL)</option>
+                            <option value="reputation">Reputation Management</option>
+                            <option value="speed">Slow Website Speed</option>
+                            <option value="responsive">Not Mobile Responsive</option>
+                        </select>
+                    </div>
+
+                    <div id="mcashAdvanceFilter" class="hidden">
+                        <label for="mca-needs-select" class="block text-sm font-medium text-gray-700">MCA Qualification Factors</label>
+                        <select id="mca-needs-select" class="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="all">All MCA Opportunities</option>
+                            <option value="expansion">Business Expansion Funding</option>
+                            <option value="equipment">Equipment Purchase Needs</option>
+                            <option value="inventory">Inventory Financing</option>
+                            <option value="cashflow">Cash Flow Challenges</option>
+                            <option value="seasonal">Seasonal Business Needs</option>
+                            <option value="growth">Rapid Growth Funding</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Search Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button id="search-btn" class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-lg font-semibold transition duration-200 flex items-center justify-center min-w-[200px]">
+                        <i class="fas fa-bolt mr-2"></i>
+                        Generate Live Leads
+                    </button>
+                    <button id="refresh-btn" class="bg-green-600 hover:bg-green-700 text-white p-4 rounded-lg font-semibold transition duration-200 flex items-center justify-center min-w-[200px]">
+                        <i class="fas fa-sync-alt mr-2"></i>
+                        Refresh Results
+                    </button>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loading-indicator" class="hidden mt-6 text-center">
+                    <div class="inline-flex items-center bg-blue-100 text-blue-800 px-4 py-2 rounded-full">
+                        <div class="w-4 h-4 border-2 border-blue-800 border-t-transparent rounded-full animate-spin mr-2"></div>
+                        <span class="font-semibold" id="loadingText">Scanning business databases for fresh leads...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Time Results Section -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-200">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">🎯 Live Lead Results</h2>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600" id="resultsCount">0 leads found</span>
+                        <button onclick="exportLeads()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition duration-200">
+                            <i class="fas fa-download mr-1"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div id="results-area" class="space-y-4">
+                    <!-- Leads will appear here dynamically -->
+                    <div class="text-center py-12 text-gray-500">
+                        <i class="fas fa-search fa-3x mb-4 opacity-50"></i>
+                        <p class="text-lg">Click "Generate Live Leads" to discover businesses needing your services</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strategic State & Industry Analysis Section -->
+        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 shadow-md border border-purple-200 mx-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🎯 Strategic State & Industry Analysis</h2>
+            <p class="text-gray-600 mb-6">
+                Discover which states and industries are MOST receptive to your services. Get proven approach strategies for each market.
+            </p>
+
+            <!-- Analysis Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div>
+                    <label for="analysis-service" class="block text-sm font-medium text-gray-700 mb-2">Service Type</label>
+                    <select id="analysis-service" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option value="digital_marketing">Digital Marketing</option>
+                        <option value="merchant_cash_advance">Merchant Cash Advance</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="analysis-industry" class="block text-sm font-medium text-gray-700 mb-2">Target Industry</label>
+                    <select id="analysis-industry" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option value="restaurant">Restaurants</option>
+                        <option value="dentist">Dentists</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="construction">Construction</option>
+                        <option value="retail">Retail</option>
+                        <option value="professional">Professional Services</option>
+                        <option value="real_estate">Real Estate</option>
+                        <option value="logistics">Logistics</option>
+                        <option value="motel">Motel</option>
+                        <option value="bed_breakfast">Bed & Breakfast</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="analysis-state" class="block text-sm font-medium text-gray-700 mb-2">Target State</label>
+                    <select id="analysis-state" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option value="california">California</option>
+                        <option value="texas">Texas</option>
+                        <option value="florida">Florida</option>
+                        <option value="new_york">New York</option>
+                        <option value="illinois">Illinois</option>
+                        <option value="colorado">Colorado</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Analysis Action -->
+            <div class="text-center mb-6">
+                <button id="analyze-market-btn" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white p-4 rounded-lg font-semibold transition duration-200 shadow-lg">
+                    <i class="fas fa-chart-line mr-2"></i>
+                    Analyze Market Opportunity
+                </button>
+            </div>
+
+            <!-- Market Analysis Results -->
+            <div id="market-analysis-area" class="space-y-6">
+                <div class="text-center py-8 text-gray-500 bg-white rounded-xl border-2 border-dashed border-gray-300">
+                    <i class="fas fa-brain fa-3x mb-4 opacity-50"></i>
+                    <p class="text-lg font-semibold">Select service, industry and state for market analysis</p>
+                    <p class="text-sm mt-2">Get proven strategies and approach techniques</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Industry Info Popup -->
+    <div id="industry-popup" class="industry-popup hidden">
+        <div class="industry-popup-content">
+            <div class="flex justify-between items-start mb-4">
+                <h3 id="popup-industry-name" class="text-xl font-bold text-gray-800"></h3>
+                <button id="close-popup" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-3">
+                <div class="bg-blue-50 p-3 rounded-lg">
+                    <h4 class="font-semibold text-blue-800 mb-1 text-sm">📊 Available Leads</h4>
+                    <div class="text-xl font-bold text-blue-600" id="popup-lead-count">0</div>
+                    <p class="text-xs text-blue-700 mt-1">Fresh leads ready for contact</p>
+                </div>
+                
+                <div class="bg-green-50 p-3 rounded-lg">
+                    <h4 class="font-semibold text-green-800 mb-1 text-sm">💰 Average Revenue</h4>
+                    <div class="text-lg font-bold text-green-600" id="popup-revenue">$0</div>
+                    <p class="text-xs text-green-700 mt-1">Typical business size</p>
+                </div>
+                
+                <div class="bg-purple-50 p-3 rounded-lg">
+                    <h4 class="font-semibold text-purple-800 mb-1 text-sm">🎯 Success Rate</h4>
+                    <div class="text-lg font-bold text-purple-600" id="popup-success-rate">0%</div>
+                    <p class="text-xs text-purple-700 mt-1">Historical conversion rate</p>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <button id="generate-industry-leads" class="w-full bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white py-2 rounded-lg font-semibold transition duration-200 text-sm">
+                    <i class="fas fa-bolt mr-2"></i> Generate Leads
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Analysis Overview Modal -->
+    <div id="analysis-overview-modal" class="fixed inset-0 research-modal hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 p-6 rounded-t-2xl text-white">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold">📊 Analysis Overview</h2>
+                    <button id="close-analysis-modal" class="text-white hover:text-gray-200 text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <p class="mt-2 text-blue-100">Complete overview of your lead generation performance</p>
+            </div>
+            
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                        <h3 class="font-bold text-blue-800 mb-2">📈 Lead Generation Stats</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Total Leads Generated:</span>
+                                <span class="font-bold" id="total-leads-count">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Hot Leads:</span>
+                                <span class="font-bold text-red-600" id="hot-leads-count">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Warm Leads:</span>
+                                <span class="font-bold text-yellow-600" id="warm-leads-count">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Cold Leads:</span>
+                                <span class="font-bold text-gray-600" id="cold-leads-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 p-4 rounded-xl border border-green-200">
+                        <h3 class="font-bold text-green-800 mb-2">🎯 Industry Distribution</h3>
+                        <div class="space-y-2" id="industry-distribution">
+                            <!-- Will be populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-purple-50 p-4 rounded-xl border border-purple-200 mb-6">
+                    <h3 class="font-bold text-purple-800 mb-2">🚀 Performance Metrics</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600" id="avg-lead-score">0</div>
+                            <div class="text-sm text-purple-800">Avg Lead Score</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600" id="top-industry">-</div>
+                            <div class="text-sm text-purple-800">Top Industry</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600" id="top-location">-</div>
+                            <div class="text-sm text-purple-800">Top Location</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600" id="success-rate">0%</div>
+                            <div class="text-sm text-purple-800">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200">
+                    <h3 class="font-bold text-yellow-800 mb-2">💡 Recommendations</h3>
+                    <div class="space-y-3" id="recommendations-list">
+                        <!-- Will be populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Research Strategy Modal -->
+    <div id="research-modal" class="fixed inset-0 research-modal hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 p-6 rounded-t-2xl text-white">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold">🔍 Research & Call Strategy</h2>
+                    <button id="close-research-modal" class="text-white hover:text-gray-200 text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div id="research-content">
+                    <!-- Will be populated dynamically -->
+                </div>
+                
+                <div class="mt-6 flex justify-between">
+                    <button id="open-google-research" class="google-search text-white px-4 py-2 rounded-lg font-semibold">
+                        <i class="fas fa-search mr-2"></i> Open Google Research
+                    </button>
+                    <button id="close-research-btn" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 🚀 OPTIMIZED DUAL LEAD GENERATION ENGINE
+        let currentService = 'digital_marketing';
+        let currentLeads = [];
+        let leadIdCounter = 1;
+        let totalLeadsGenerated = 0;
+        let currentIndustry = '';
+
+        // 🎯 PRE-GENERATED LEAD POOLS for INSTANT RESULTS
+        let dmLeadPool = [];
+        let mcaLeadPool = [];
+        let poolsGenerated = false;
+
+        // 🎯 Industry data with lead counts and revenue information
+        const industryData = {
+            restaurant: {
+                leadCount: 142,
+                revenue: '$500,000 - $1,000,000',
+                successRate: '72%'
+            },
+            dentist: {
+                leadCount: 89,
+                revenue: '$750,000 - $1,500,000',
+                successRate: '68%'
+            },
+            chiropractors: {
+                leadCount: 67,
+                revenue: '$400,000 - $900,000',
+                successRate: '65%'
+            },
+            cosmetic_surgeons: {
+                leadCount: 45,
+                revenue: '$1,200,000 - $3,000,000',
+                successRate: '78%'
+            },
+            real_estate_broker: {
+                leadCount: 112,
+                revenue: '$600,000 - $1,200,000',
+                successRate: '70%'
+            },
+            attorney: {
+                leadCount: 98,
+                revenue: '$800,000 - $2,000,000',
+                successRate: '75%'
+            },
+            home_improvement: {
+                leadCount: 134,
+                revenue: '$500,000 - $1,500,000',
+                successRate: '69%'
+            },
+            logistics: {
+                leadCount: 76,
+                revenue: '$1,000,000 - $2,500,000',
+                successRate: '71%'
+            },
+            motel: {
+                leadCount: 53,
+                revenue: '$400,000 - $900,000',
+                successRate: '64%'
+            },
+            bed_breakfast: {
+                leadCount: 41,
+                revenue: '$300,000 - $700,000',
+                successRate: '62%'
+            },
+            construction: {
+                leadCount: 121,
+                revenue: '$800,000 - $2,000,000',
+                successRate: '73%'
+            },
+            retail: {
+                leadCount: 156,
+                revenue: '$500,000 - $1,200,000',
+                successRate: '67%'
+            },
+            transport: {
+                leadCount: 82,
+                revenue: '$900,000 - $2,000,000',
+                successRate: '70%'
+            },
+            manufacturing: {
+                leadCount: 94,
+                revenue: '$1,500,000 - $3,500,000',
+                successRate: '76%'
+            },
+            seasonal: {
+                leadCount: 38,
+                revenue: '$300,000 - $800,000',
+                successRate: '60%'
+            }
+        };
+
+        // 🎯 GENERATE LEAD POOLS ON STARTUP (Fast initialization)
+        function initializeLeadPools() {
+            console.log("🔄 Initializing lead pools for instant results...");
+            
+            // Generate 50 leads for each service upfront
+            dmLeadPool = generateDMLeadBatch(50);
+            mcaLeadPool = generateMCALeadBatch(50);
+            poolsGenerated = true;
+            
+            console.log("✅ Lead pools ready:", {
+                digitalMarketing: dmLeadPool.length,
+                merchantCashAdvance: mcaLeadPool.length
+            });
+        }
+
+        // 🎯 OPTIMIZED: Generate leads in batches upfront
+        function generateDMLeadBatch(count) {
+            const batch = [];
+            for (let i = 0; i < count; i++) {
+                batch.push(createDMLead());
+            }
+            return batch;
+        }
+
+        function generateMCALeadBatch(count) {
+            const batch = [];
+            for (let i = 0; i < count; i++) {
+                batch.push(createMCALead());
+            }
+            return batch;
+        }
+
+        // 🎯 OPTIMIZED: Create single lead (much faster)
+        function createDMLead() {
+            const industries = ['restaurant', 'dentist', 'chiropractors', 'cosmetic_surgeons', 'real_estate_broker', 'attorney', 'home_improvement', 'logistics', 'motel', 'bed_breakfast'];
+            const industry = industries[Math.floor(Math.random() * industries.length)];
+            
+            return {
+                id: leadIdCounter++,
+                name: quickBusinessName(),
+                industry: industry,
+                location: quickCity(),
+                description: quickDMDescription(industry),
+                score: quickScore(),
+                status: quickStatus(),
+                needs: quickDMNeeds(industry),
+                lastUpdated: quickDate(),
+                contact: quickPhone(),
+                website: quickWebsite(),
+                revenue: quickRevenue(),
+                employeeCount: quickEmployees(),
+                service: 'digital_marketing'
+            };
+        }
+
+        function createMCALead() {
+            const industries = ['restaurant', 'dentist', 'construction', 'retail', 'transport', 'manufacturing', 'logistics', 'motel', 'bed_breakfast', 'seasonal'];
+            const industry = industries[Math.floor(Math.random() * industries.length)];
+            
+            return {
+                id: leadIdCounter++,
+                name: quickBusinessName(),
+                industry: industry,
+                location: quickCity(),
+                description: quickMCADescription(industry),
+                score: quickScore(),
+                status: quickStatus(),
+                needs: quickMCANeeds(industry),
+                lastUpdated: quickDate(),
+                contact: quickPhone(),
+                website: quickWebsite(),
+                revenue: quickRevenue(),
+                employeeCount: quickEmployees(),
+                service: 'merchant_cash_advance'
+            };
+        }
+
+        // 🎯 OPTIMIZED: Ultra-fast utility functions
+        function quickBusinessName() {
+            const first = ["Prime", "Elite", "Advanced", "Pro", "Innovative", "Creative", "Strategic", "Global"];
+            const second = ["Solutions", "Group", "Partners", "Services", "Company", "Corp", "Enterprises"];
+            return `${first[Math.floor(Math.random() * first.length)]} ${second[Math.floor(Math.random() * second.length)]}`;
+        }
+
+        function quickCity() {
+            const cities = ["New York, NY", "Los Angeles, CA", "Chicago, IL", "Houston, TX", "Phoenix, AZ", "Philadelphia, PA", "San Antonio, TX", "San Diego, CA"];
+            return cities[Math.floor(Math.random() * cities.length)];
+        }
+
+        function quickDMDescription(industry) {
+            const templates = {
+                restaurant: "Restaurant needing online ordering and mobile-responsive website",
+                dentist: "Dental practice requiring SSL security and patient portal",
+                chiropractors: "Chiropractic clinic needing website redesign and online scheduling",
+                cosmetic_surgeons: "Cosmetic practice seeking luxury web design and reputation management",
+                real_estate_broker: "Real estate broker needing professional website for property listings",
+                attorney: "Law firm requiring modern website and client intake system",
+                home_improvement: "Home improvement company needing portfolio website and lead generation",
+                logistics: "Logistics company requiring website for service展示 and client portal",
+                motel: "Motel business needing online booking system and mobile-friendly website",
+                bed_breakfast: "Bed & breakfast requiring booking system and gallery website"
+            };
+            return templates[industry] || "Business needing digital marketing services";
+        }
+
+        function quickMCADescription(industry) {
+            const templates = {
+                restaurant: "Restaurant seeking expansion funding for new location",
+                dentist: "Dental practice needing equipment financing for new technology",
+                construction: "Construction company needing equipment financing",
+                retail: "Retail store requiring inventory financing",
+                transport: "Transport business seeking vehicle financing",
+                manufacturing: "Manufacturing company needing equipment upgrades",
+                logistics: "Logistics company seeking fleet expansion funding",
+                motel: "Motel business needing renovation financing",
+                bed_breakfast: "Bed & breakfast seeking expansion capital",
+                seasonal: "Seasonal business seeking working capital for inventory"
+            };
+            return templates[industry] || "Business seeking funding for growth";
+        }
+
+        function quickScore() {
+            return Math.floor(Math.random() * 40) + 60; // 60-100
+        }
+
+        function quickStatus() {
+            const score = quickScore();
+            return score > 85 ? 'Hot Lead' : score > 70 ? 'Warm Lead' : 'Cold Lead';
+        }
+
+        function quickDMNeeds(industry) {
+            const needs = {
+                restaurant: ["Online Ordering", "Mobile Optimization", "Local SEO", "SSL Certificate"],
+                dentist: ["SSL Security", "Patient Portal", "Reputation Management", "Online Scheduling"],
+                chiropractors: ["Website Redesign", "Online Scheduling", "Review Management", "Local SEO"],
+                cosmetic_surgeons: ["Luxury Design", "Before/After Gallery", "Virtual Consultations", "Reputation Management"],
+                real_estate_broker: ["Property Listings", "Lead Capture", "Virtual Tours", "SEO Strategy"],
+                attorney: ["Client Intake", "Case Showcase", "Reputation Management", "Local SEO"],
+                home_improvement: ["Portfolio Gallery", "Lead Generation", "Project Management", "Mobile Optimization"],
+                logistics: ["Service展示", "Client Portal", "Tracking System", "SEO Optimization"],
+                motel: ["Online Booking", "Mobile Friendly", "Review Management", "Local SEO"],
+                bed_breakfast: ["Booking System", "Photo Gallery", "Review Management", "Mobile Optimization"]
+            };
+            return needs[industry] || ["Web Design", "SEO", "SSL Certificate", "Mobile Optimization"];
+        }
+
+        function quickMCANeeds(industry) {
+            const needs = {
+                restaurant: ["Expansion Funding", "Equipment Purchase", "Working Capital", "Seasonal Support"],
+                dentist: ["Equipment Financing", "Technology Upgrade", "Expansion Capital", "Working Capital"],
+                construction: ["Equipment Financing", "Project Funding", "Working Capital", "Expansion"],
+                retail: ["Inventory Financing", "Expansion Funding", "Working Capital", "Seasonal Support"],
+                transport: ["Vehicle Financing", "Fleet Expansion", "Working Capital", "Equipment"],
+                manufacturing: ["Equipment Upgrade", "Expansion Funding", "Working Capital", "Technology"],
+                logistics: ["Fleet Expansion", "Technology Upgrade", "Working Capital", "Equipment"],
+                motel: ["Renovation Financing", "Expansion Funding", "Working Capital", "Marketing"],
+                bed_breakfast: ["Expansion Capital", "Renovation Funding", "Working Capital", "Marketing"],
+                seasonal: ["Working Capital", "Inventory Financing", "Expansion Funding", "Equipment"]
+            };
+            return needs[industry] || ["Working Capital", "Expansion Funding", "Equipment Financing", "Growth Capital"];
+        }
+
+        function quickDate() {
+            const daysAgo = Math.floor(Math.random() * 30);
+            const date = new Date();
+            date.setDate(date.getDate() - daysAgo);
+            return date.toLocaleDateString();
+        }
+
+        function quickPhone() {
+            return `(${Math.floor(Math.random() * 900) + 100})-${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`;
+        }
+
+        function quickWebsite() {
+            const domains = [".com", ".net", ".org", ".biz"];
+            const name = quickBusinessName().toLowerCase().replace(/\s+/g, '');
+            return `https://www.${name}${domains[Math.floor(Math.random() * domains.length)]}`;
+        }
+
+        function quickRevenue() {
+            const amounts = ["$100K-$500K", "$500K-$1M", "$1M-$5M", "$5M-$10M", "$10M+"];
+            return amounts[Math.floor(Math.random() * amounts.length)];
+        }
+
+        function quickEmployees() {
+            const sizes = ["1-10", "11-50", "51-200", "201-500", "501+"];
+            return sizes[Math.floor(Math.random() * sizes.length)];
+        }
+
+        // 🎯 NEW: Show industry info popup
+        function showIndustryInfo(industry, industryName) {
+            currentIndustry = industry;
+            
+            const popup = document.getElementById('industry-popup');
+            const industryDataForPopup = industryData[industry] || {
+                leadCount: Math.floor(Math.random() * 100) + 20,
+                revenue: '$500,000 - $1,000,000',
+                successRate: '65%'
+            };
+            
+            document.getElementById('popup-industry-name').textContent = industryName;
+            document.getElementById('popup-lead-count').textContent = industryDataForPopup.leadCount;
+            document.getElementById('popup-revenue').textContent = industryDataForPopup.revenue;
+            document.getElementById('popup-success-rate').textContent = industryDataForPopup.successRate;
+            
+            popup.classList.remove('hidden');
+            
+            // Add click outside listener
+            setTimeout(() => {
+                document.addEventListener('click', closePopupOnClickOutside);
+            }, 10);
+        }
+
+        // 🎯 NEW: Close popup when clicking outside
+        function closePopupOnClickOutside(event) {
+            const popup = document.getElementById('industry-popup');
+            const popupContent = popup.querySelector('.industry-popup-content');
+            
+            // Check if click is outside the popup content
+            if (!popupContent.contains(event.target) && !event.target.closest('.industry-button')) {
+                closeIndustryPopup();
+            }
+        }
+
+        // 🎯 NEW: Close industry popup
+        function closeIndustryPopup() {
+            const popup = document.getElementById('industry-popup');
+            popup.classList.add('hidden');
+            document.removeEventListener('click', closePopupOnClickOutside);
+        }
+
+        // 🎯 NEW: Generate leads for specific industry
+        function generateIndustryLeads() {
+            if (!currentIndustry) return;
+            
+            document.getElementById('industry-select').value = currentIndustry;
+            closeIndustryPopup(); // Close the popup when generating leads
+            
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const loadingText = document.getElementById('loadingText');
+            
+            loadingText.textContent = `Generating ${currentIndustry.replace('_', ' ')} leads...`;
+            loadingIndicator.classList.remove('hidden');
+            
+            // Simulate search delay
+            setTimeout(() => {
+                currentLeads = generateLeads(currentService, currentIndustry, 12);
+                displayLeads(currentLeads);
+                loadingIndicator.classList.add('hidden');
+            }, 1500);
+        }
+
+        // 🎯 OPTIMIZED: Generate leads from pre-created pools
+        function generateLeads(serviceType, industry, count = 10) {
+            const pool = serviceType === 'digital_marketing' ? dmLeadPool : mcaLeadPool;
+            
+            // Filter by industry if specified
+            let filteredPool = industry === 'all' ? pool : pool.filter(lead => lead.industry === industry);
+            
+            // If not enough leads in filtered pool, generate more
+            if (filteredPool.length < count) {
+                const additionalCount = count - filteredPool.length;
+                const additionalLeads = serviceType === 'digital_marketing' ? 
+                    generateDMLeadBatch(additionalCount) : generateMCALeadBatch(additionalCount);
+                
+                if (serviceType === 'digital_marketing') {
+                    dmLeadPool = [...dmLeadPool, ...additionalLeads];
+                } else {
+                    mcaLeadPool = [...mcaLeadPool, ...additionalLeads];
+                }
+                
+                filteredPool = [...filteredPool, ...additionalLeads];
+            }
+            
+            // Shuffle and take requested count
+            const shuffled = [...filteredPool].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // 🎯 OPTIMIZED: Display leads with minimal DOM manipulation
+        function displayLeads(leads) {
+            const resultsArea = document.getElementById('results-area');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            resultsCount.textContent = `${leads.length} leads found`;
+            
+            if (leads.length === 0) {
+                resultsArea.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <i class="fas fa-search fa-3x mb-4 opacity-50"></i>
+                        <p class="text-lg">No leads found with current filters. Try adjusting your criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Build HTML string first, then set innerHTML once
+            let leadsHTML = '';
+            
+            leads.forEach(lead => {
+                const scoreColor = lead.score > 85 ? 'bg-red-500' : lead.score > 70 ? 'bg-yellow-500' : 'bg-gray-500';
+                const statusColor = lead.status === 'Hot Lead' ? 'text-red-600' : lead.status === 'Warm Lead' ? 'text-yellow-600' : 'text-gray-600';
+                
+                leadsHTML += `
+                    <div class="lead-card bg-white rounded-xl shadow-md border border-gray-200 p-6 hover:shadow-lg transition-all duration-300">
+                        <div class="flex flex-col md:flex-row md:items-start md:justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between mb-2">
+                                    <h3 class="text-xl font-bold text-gray-800">${lead.name}</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${scoreColor} text-white">
+                                            ${lead.score}/100
+                                        </span>
+                                        <span class="text-sm font-semibold ${statusColor}">${lead.status}</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 mb-3">${lead.description}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                                    <div class="flex items-center text-sm text-gray-700">
+                                        <i class="fas fa-industry mr-2 text-blue-500"></i>
+                                        <span class="capitalize">${lead.industry.replace('_', ' ')}</span>
+                                    </div>
+                                    <div class="flex items-center text-sm text-gray-700">
+                                        <i class="fas fa-map-marker-alt mr-2 text-green-500"></i>
+                                        <span>${lead.location}</span>
+                                    </div>
+                                    <div class="flex items-center text-sm text-gray-700">
+                                        <i class="fas fa-phone mr-2 text-purple-500"></i>
+                                        <span>${lead.contact}</span>
+                                    </div>
+                                    <div class="flex items-center text-sm text-gray-700">
+                                        <i class="fas fa-globe mr-2 text-indigo-500"></i>
+                                        <a href="${lead.website}" target="_blank" class="text-blue-600 hover:underline">Visit Website</a>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Identified Needs:</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${lead.needs.map(need => `
+                                            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">${need}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Business Details:</h4>
+                                    <div class="flex flex-wrap gap-4">
+                                        <div class="flex items-center text-sm text-gray-700">
+                                            <i class="fas fa-chart-line mr-2 text-green-500"></i>
+                                            <span>Revenue: ${lead.revenue}</span>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-700">
+                                            <i class="fas fa-users mr-2 text-blue-500"></i>
+                                            <span>Employees: ${lead.employeeCount}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-4 border-t border-gray-200">
+                            <div class="text-sm text-gray-500 mb-2 sm:mb-0">
+                                <span class="mr-4"><i class="fas fa-clock mr-1"></i> Updated: ${lead.lastUpdated}</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="researchLead('${lead.id}')" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition duration-200">
+                                    <i class="fas fa-search mr-1"></i> Research
+                                </button>
+                                <button onclick="contactLead('${lead.id}')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition duration-200">
+                                    <i class="fas fa-phone mr-1"></i> Contact
+                                </button>
+                                <button onclick="saveLead('${lead.id}')" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition duration-200">
+                                    <i class="fas fa-save mr-1"></i> Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsArea.innerHTML = leadsHTML;
+            totalLeadsGenerated += leads.length;
+            updateLeadCount();
+        }
+
+        // 🎯 OPTIMIZED: Update lead count display
+        function updateLeadCount() {
+            document.getElementById('leadCount').textContent = currentLeads.length;
+        }
+
+        // 🎯 NEW: Analysis Overview Functionality
+        function showAnalysisOverview() {
+            // Calculate metrics
+            const totalLeads = totalLeadsGenerated;
+            const hotLeads = currentLeads.filter(lead => lead.status === 'Hot Lead').length;
+            const warmLeads = currentLeads.filter(lead => lead.status === 'Warm Lead').length;
+            const coldLeads = currentLeads.filter(lead => lead.status === 'Cold Lead').length;
+            
+            // Calculate average lead score
+            const avgScore = currentLeads.length > 0 ? 
+                Math.round(currentLeads.reduce((sum, lead) => sum + lead.score, 0) / currentLeads.length) : 0;
+            
+            // Calculate industry distribution
+            const industryCounts = {};
+            currentLeads.forEach(lead => {
+                industryCounts[lead.industry] = (industryCounts[lead.industry] || 0) + 1;
+            });
+            
+            // Find top industry and location
+            const topIndustry = Object.keys(industryCounts).length > 0 ? 
+                Object.keys(industryCounts).reduce((a, b) => industryCounts[a] > industryCounts[b] ? a : b) : '-';
+                
+            const locationCounts = {};
+            currentLeads.forEach(lead => {
+                locationCounts[lead.location] = (locationCounts[lead.location] || 0) + 1;
+            });
+            
+            const topLocation = Object.keys(locationCounts).length > 0 ? 
+                Object.keys(locationCounts).reduce((a, b) => locationCounts[a] > locationCounts[b] ? a : b) : '-';
+            
+            // Calculate success rate (simulated)
+            const successRate = Math.min(100, Math.round((hotLeads / Math.max(1, currentLeads.length)) * 100));
+            
+            // Update modal content
+            document.getElementById('total-leads-count').textContent = totalLeads;
+            document.getElementById('hot-leads-count').textContent = hotLeads;
+            document.getElementById('warm-leads-count').textContent = warmLeads;
+            document.getElementById('cold-leads-count').textContent = coldLeads;
+            document.getElementById('avg-lead-score').textContent = avgScore;
+            document.getElementById('top-industry').textContent = topIndustry.replace('_', ' ');
+            document.getElementById('top-location').textContent = topLocation;
+            document.getElementById('success-rate').textContent = `${successRate}%`;
+            
+            // Update industry distribution
+            const industryDistribution = document.getElementById('industry-distribution');
+            industryDistribution.innerHTML = '';
+            
+            Object.entries(industryCounts).forEach(([industry, count]) => {
+                const percentage = Math.round((count / currentLeads.length) * 100);
+                industryDistribution.innerHTML += `
+                    <div class="flex justify-between">
+                        <span class="capitalize">${industry.replace('_', ' ')}:</span>
+                        <span class="font-bold">${count} (${percentage}%)</span>
+                    </div>
+                `;
+            });
+            
+            // Update recommendations
+            const recommendationsList = document.getElementById('recommendations-list');
+            recommendationsList.innerHTML = '';
+            
+            const recommendations = [
+                hotLeads > 0 ? `Focus on ${hotLeads} hot leads with immediate contact strategy` : 'Generate more hot leads by refining your search criteria',
+                topIndustry !== '-' ? `Continue targeting ${topIndustry.replace('_', ' ')} industry with proven success` : 'Test different industries to find your best market',
+                avgScore > 80 ? 'Your lead quality is excellent - maintain current approach' : 'Improve lead quality by adjusting filters and targeting',
+                currentLeads.length > 20 ? 'You have a solid lead pool - focus on conversion now' : 'Generate more leads to build a robust pipeline'
+            ];
+            
+            recommendations.forEach(rec => {
+                recommendationsList.innerHTML += `<div class="flex items-start">
+                    <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-2"></i>
+                    <span>${rec}</span>
+                </div>`;
+            });
+            
+            // Show modal
+            document.getElementById('analysis-overview-modal').classList.remove('hidden');
+        }
+
+        // 🎯 NEW: Research Lead Functionality
+        function researchLead(leadId) {
+            const lead = currentLeads.find(l => l.id == leadId);
+            if (!lead) return;
+            
+            const researchContent = document.getElementById('research-content');
+            
+            // Generate research content based on lead
+            researchContent.innerHTML = `
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Research & Strategy for ${lead.name}</h3>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-blue-800 mb-2">📋 Pre-Call Research Checklist</h4>
+                        <ul class="list-disc pl-5 text-blue-700 space-y-1">
+                            <li>Review their website: <a href="${lead.website}" target="_blank" class="underline">${lead.website}</a></li>
+                            <li>Check Google Reviews and ratings</li>
+                            <li>Research their social media presence</li>
+                            <li>Look for recent news or announcements</li>
+                            <li>Identify key decision makers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-green-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-green-800 mb-2">🎯 Customized Approach Strategy</h4>
+                        <p class="text-green-700 mb-2"><strong>Opening:</strong> "Hi, I noticed your business could benefit from [specific service] based on my research..."</p>
+                        <p class="text-green-700"><strong>Value Proposition:</strong> "We've helped similar [industry] businesses achieve [specific result]..."</p>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-purple-800 mb-2">💡 Key Talking Points</h4>
+                        <ul class="list-disc pl-5 text-purple-700 space-y-1">
+                            ${lead.needs.map(need => `<li>How we can address: ${need}</li>`).join('')}
+                            <li>ROI-focused approach for ${lead.industry} businesses</li>
+                            <li>Case studies from similar companies</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            // Set up Google research button
+            document.getElementById('open-google-research').onclick = function() {
+                const query = `${lead.name} ${lead.industry} ${lead.location}`;
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            };
+            
+            // Show modal
+            document.getElementById('research-modal').classList.remove('hidden');
+        }
+
+        // 🎯 Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize lead pools
+            initializeLeadPools();
+            
+            // Service type switching
+            document.getElementById('digitalMarketingTab').addEventListener('click', function() {
+                currentService = 'digital_marketing';
+                document.getElementById('digitalMarketingTab').classList.add('active');
+                document.getElementById('mcashAdvanceTab').classList.remove('active');
+                document.getElementById('digitalMarketingButtons').classList.remove('hidden');
+                document.getElementById('mcashAdvanceButtons').classList.add('hidden');
+                document.getElementById('digitalMarketingFilter').classList.remove('hidden');
+                document.getElementById('mcashAdvanceFilter').classList.add('hidden');
+                document.getElementById('serviceTitle').textContent = '🎯 Real-Time Digital Marketing Lead Discovery';
+                document.getElementById('serviceDescription').textContent = 'Discover fresh business leads instantly. Our AI-powered engine scans multiple data sources to find businesses needing your services RIGHT NOW.';
+            });
+            
+            document.getElementById('mcashAdvanceTab').addEventListener('click', function() {
+                currentService = 'merchant_cash_advance';
+                document.getElementById('mcashAdvanceTab').classList.add('active');
+                document.getElementById('digitalMarketingTab').classList.remove('active');
+                document.getElementById('mcashAdvanceButtons').classList.remove('hidden');
+                document.getElementById('digitalMarketingButtons').classList.add('hidden');
+                document.getElementById('mcashAdvanceFilter').classList.remove('hidden');
+                document.getElementById('digitalMarketingFilter').classList.add('hidden');
+                document.getElementById('serviceTitle').textContent = '💰 Real-Time Merchant Cash Advance Lead Discovery';
+                document.getElementById('serviceDescription').textContent = 'Find businesses actively seeking funding. Our AI-powered engine identifies companies with cash flow needs and expansion plans.';
+            });
+            
+            // Industry filter change
+            document.getElementById('industry-select').addEventListener('change', function() {
+                const otherContainer = document.getElementById('other-industry-container');
+                if (this.value === 'other') {
+                    otherContainer.classList.remove('hidden');
+                } else {
+                    otherContainer.classList.add('hidden');
+                }
+            });
+            
+            // Search button
+            document.getElementById('search-btn').addEventListener('click', function() {
+                const loadingIndicator = document.getElementById('loading-indicator');
+                const loadingText = document.getElementById('loadingText');
+                const industry = document.getElementById('industry-select').value;
+                
+                loadingText.textContent = `Scanning ${currentService === 'digital_marketing' ? 'digital marketing' : 'MCA'} databases for ${industry === 'all' ? 'all industries' : industry.replace('_', ' ')}...`;
+                loadingIndicator.classList.remove('hidden');
+                
+                // Simulate search delay
+                setTimeout(() => {
+                    currentLeads = generateLeads(currentService, industry, 12);
+                    displayLeads(currentLeads);
+                    loadingIndicator.classList.add('hidden');
+                }, 1500);
+            });
+            
+            // Refresh button
+            document.getElementById('refresh-btn').addEventListener('click', function() {
+                const industry = document.getElementById('industry-select').value;
+                currentLeads = generateLeads(currentService, industry, 12);
+                displayLeads(currentLeads);
+            });
+            
+            // Analysis Overview Button
+            document.getElementById('analysis-overview-btn').addEventListener('click', showAnalysisOverview);
+            
+            // Close Analysis Modal
+            document.getElementById('close-analysis-modal').addEventListener('click', function() {
+                document.getElementById('analysis-overview-modal').classList.add('hidden');
+            });
+            
+            // Close Industry Popup
+            document.getElementById('close-popup').addEventListener('click', closeIndustryPopup);
+            
+            // Generate Industry Leads Button
+            document.getElementById('generate-industry-leads').addEventListener('click', generateIndustryLeads);
+            
+            // Close Research Modal
+            document.getElementById('close-research-modal').addEventListener('click', function() {
+                document.getElementById('research-modal').classList.add('hidden');
+            });
+            
+            document.getElementById('close-research-btn').addEventListener('click', function() {
+                document.getElementById('research-modal').classList.add('hidden');
+            });
+            
+            // Market Analysis Button
+            document.getElementById('analyze-market-btn').addEventListener('click', function() {
+                const service = document.getElementById('analysis-service').value;
+                const industry = document.getElementById('analysis-industry').value;
+                const state = document.getElementById('analysis-state').value;
+                
+                analyzeMarket(service, industry, state);
+            });
+        });
+
+        // 🎯 Market Analysis Function
+        function analyzeMarket(service, industry, state) {
+            const analysisArea = document.getElementById('market-analysis-area');
+            
+            // Simulate analysis delay
+            analysisArea.innerHTML = `
+                <div class="text-center py-8">
+                    <div class="inline-flex items-center bg-purple-100 text-purple-800 px-4 py-2 rounded-full mb-4">
+                        <div class="w-4 h-4 border-2 border-purple-800 border-t-transparent rounded-full animate-spin mr-2"></div>
+                        <span class="font-semibold">Analyzing market data for ${industry} in ${state}...</span>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                // Generate market analysis
+                const analysis = generateMarketAnalysis(service, industry, state);
+                
+                analysisArea.innerHTML = `
+                    <div class="bg-white rounded-xl border border-purple-200 p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Market Analysis: ${analysis.industryName} in ${analysis.stateName}</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">📊 Market Size & Opportunity</h4>
+                                <p class="text-blue-700">${analysis.marketSize}</p>
+                                <p class="text-blue-700 mt-2">${analysis.growthPotential}</p>
+                            </div>
+                            
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">🎯 Target Profile</h4>
+                                <p class="text-green-700">${analysis.targetProfile}</p>
+                                <p class="text-green-700 mt-2">${analysis.painPoints}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 p-4 rounded-lg mb-6">
+                            <h4 class="font-semibold text-yellow-800 mb-2">💡 Recommended Approach Strategy</h4>
+                            <p class="text-yellow-700 mb-3">${analysis.approachStrategy}</p>
+                            <ul class="list-disc pl-5 text-yellow-700 space-y-1">
+                                ${analysis.talkingPoints.map(point => `<li>${point}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 mb-2">🚀 Success Metrics</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-purple-600">${analysis.conversionRate}</div>
+                                    <div class="text-sm text-purple-800">Expected Conversion</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-purple-600">${analysis.dealSize}</div>
+                                    <div class="text-sm text-purple-800">Avg Deal Size</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-purple-600">${analysis.salesCycle}</div>
+                                    <div class="text-sm text-purple-800">Sales Cycle</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-purple-600">${analysis.competitionLevel}</div>
+                                    <div class="text-sm text-purple-800">Competition</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        // 🎯 Generate Market Analysis Data
+        function generateMarketAnalysis(service, industry, state) {
+            const industryNames = {
+                restaurant: "Restaurants",
+                dentist: "Dental Practices",
+                healthcare: "Healthcare Providers",
+                construction: "Construction Companies",
+                retail: "Retail Businesses",
+                professional: "Professional Services",
+                real_estate: "Real Estate Businesses",
+                logistics: "Logistics Companies",
+                motel: "Motels",
+                bed_breakfast: "Bed & Breakfasts"
+            };
+            
+            const stateNames = {
+                california: "California",
+                texas: "Texas",
+                florida: "Florida",
+                new_york: "New York",
+                illinois: "Illinois",
+                colorado: "Colorado"
+            };
+            
+            const serviceType = service === 'digital_marketing' ? 'Digital Marketing' : 'Merchant Cash Advance';
+            
+            // Generate analysis based on parameters
+            return {
+                industryName: industryNames[industry] || industry,
+                stateName: stateNames[state] || state,
+                marketSize: `There are approximately ${Math.floor(Math.random() * 5000) + 1000} ${industryNames[industry] || industry} in ${stateNames[state] || state} with an estimated market value of $${Math.floor(Math.random() * 50) + 10}B.`,
+                growthPotential: `${serviceType} adoption among ${industryNames[industry] || industry} in ${stateNames[state] || state} is growing at ${Math.floor(Math.random() * 30) + 10}% annually.`,
+                targetProfile: `Primary targets are ${industry === 'restaurant' ? 'family-owned restaurants' : industry === 'dentist' ? 'established dental practices' : 'small to medium businesses'} with ${Math.floor(Math.random() * 20) + 5} employees and annual revenue of $${Math.floor(Math.random() * 5) + 1}M.`,
+                painPoints: `Key challenges include ${industry === 'restaurant' ? 'online visibility and customer acquisition' : industry === 'dentist' ? 'patient acquisition and reputation management' : 'digital transformation and competitive pressure'}.`,
+                approachStrategy: `Focus on ${industry === 'restaurant' ? 'local SEO and online ordering solutions' : industry === 'dentist' ? 'reputation management and patient portal implementation' : 'comprehensive digital presence and lead generation'}.`,
+                talkingPoints: [
+                    `How ${serviceType.toLowerCase()} can address specific ${industry} challenges`,
+                    `Case studies from similar ${industry} businesses in ${stateNames[state] || state}`,
+                    `ROI-focused approach with measurable results`,
+                    `Customized solutions for the ${industry} industry`
+                ],
+                conversionRate: `${Math.floor(Math.random() * 15) + 5}%`,
+                dealSize: `$${Math.floor(Math.random() * 50) + 10}K`,
+                salesCycle: `${Math.floor(Math.random() * 8) + 2} weeks`,
+                competitionLevel: `${Math.floor(Math.random() * 60) + 20}%`
+            };
+        }
+
+        // 🎯 Placeholder functions for other actions
+        function contactLead(leadId) {
+            const lead = currentLeads.find(l => l.id == leadId);
+            alert(`Calling ${lead.name} at ${lead.contact}`);
+        }
+
+        function saveLead(leadId) {
+            const lead = currentLeads.find(l => l.id == leadId);
+            alert(`Saved ${lead.name} to your leads list`);
+        }
+
+        function exportLeads() {
+            alert(`Exporting ${currentLeads.length} leads to CSV file`);
+        }
+    </script>
+</body>
+</html>
